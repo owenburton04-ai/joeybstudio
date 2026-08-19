@@ -1,22 +1,20 @@
 import type { Metadata } from "next";
-import { Fraunces, Inter } from "next/font/google";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import { cormorant, dmSans } from "../lib/fonts";
+import { site } from "../lib/site";
 import "./globals.css";
-
-const fraunces = Fraunces({
-  subsets: ["latin"],
-  variable: "--font-display",
-  weight: ["400", "500", "600"],
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-body",
-});
 
 export const metadata: Metadata = {
   title: "Joey Ballard | Wedding Films",
   description:
-    "Wedding films for people who love the outdoors. Utah-based videographer capturing weddings anywhere worth traveling.",
+    "Wedding films that feel like the day did. Utah-based wedding videographer, traveling anywhere worth the trip.",
+  openGraph: {
+    title: "Joey Ballard | Wedding Films",
+    description: site.tagline,
+    url: site.url,
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -26,8 +24,10 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${inter.variable}`}>
+      <body className={`${cormorant.variable} ${dmSans.variable}`}>
+        <Header />
         {children}
+        <Footer />
       </body>
     </html>
   );

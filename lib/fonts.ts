@@ -1,0 +1,18 @@
+import { Cormorant_Garamond, DM_Sans } from "next/font/google";
+
+// Light serif for headlines and the wordmark. Italic weights carry the accent
+// words, the signature move in this layout.
+export const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
+export const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  display: "swap",
+});

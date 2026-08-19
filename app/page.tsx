@@ -1,202 +1,207 @@
-import InquiryForm from "./components/InquiryForm";
-
-const films = [
-  { title: "Sarah + Tom", loc: "Lake Tahoe, CA", tile: "tile-1" },
-  { title: "Maddie + Jake", loc: "Salt Lake City, UT", tile: "tile-2" },
-  { title: "Emma + Chris", loc: "Sun Valley, ID", tile: "tile-3" },
-  { title: "Lily + Sam", loc: "Zion National Park, UT", tile: "tile-4" },
-  { title: "Grace + Ben", loc: "Moab, UT", tile: "tile-5" },
-  { title: "Kate + Josh", loc: "Jackson Hole, WY", tile: "tile-6" },
-];
-
-const packages = [
-  {
-    name: "The Highlight",
-    sub: "Essentials",
-    items: [
-      "4 to 6 minute highlight film",
-      "6 hours of coverage",
-      "Ceremony + toasts audio",
-      "Delivered in 6 weeks",
-    ],
-  },
-  {
-    name: "The Full Day",
-    sub: "Most popular",
-    items: [
-      "6 to 8 minute highlight film",
-      "9 hours of coverage",
-      "Full ceremony + toasts edit",
-      "Drone coverage where allowed",
-      "Delivered in 6 weeks",
-    ],
-  },
-  {
-    name: "The Story",
-    sub: "Everything",
-    items: [
-      "8 to 10 minute feature film",
-      "Full day coverage",
-      "Full ceremony + toasts edit",
-      "3 vertical reels for social",
-      "Next-day teaser",
-    ],
-  },
-];
+import PlaceholderImage from "../components/PlaceholderImage";
+import Reveal from "../components/Reveal";
+import { ArrowLink, ButtonLink, ClosingCta, SectionLabel } from "../components/ui";
+import { films, packages, steps } from "../content/films";
+import { filmLocations } from "../lib/site";
 
 export default function Home() {
   return (
-    <main>
-      <nav className="nav">
-        <div className="wrap">
-          <a className="nav-mark" href="#top">
-            Joey Ballard
-          </a>
-          <div className="nav-links">
-            <a href="#films">Films</a>
-            <a href="#packages">Packages</a>
-            <a href="#inquire">Inquire</a>
-          </div>
-        </div>
-      </nav>
-
-      <header className="hero" id="top">
-        <div className="wrap">
-          <p className="hero-tag">Wedding Films · Utah + Beyond</p>
-          <h1>Wedding films that feel like the day did</h1>
-          <p>
-            Honest, cinematic films of the people you love and the promises
-            you make. You enjoy the day, I&apos;ll take care of the memories.
-          </p>
-          <a className="btn" href="#inquire">
-            Check my availability
-          </a>
-        </div>
-        <span className="hero-note">Placeholder · Joey&apos;s footage here</span>
-      </header>
-
-      <section className="section about">
-        <div className="wrap">
-          <div className="about-portrait">
-            <span className="placeholder-chip">Portrait placeholder</span>
-          </div>
+    <>
+      {/* Hero -------------------------------------------------------------- */}
+      <section className="px-6 pt-36 pb-20 sm:px-10 sm:pt-48 sm:pb-28">
+        <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-2 lg:gap-24">
           <div>
-            <span className="eyebrow">About Joey</span>
-            <h2 className="section-title">Creating memories, one film at a time</h2>
-            <p>
-              I&apos;m Joey, a filmmaker based in Utah. I&apos;ve spent years
-              behind a camera chasing real, unscripted moments, and weddings
-              are my favorite ones to film.
+            <p className="label text-espresso-soft">
+              Wedding Films &bull; Utah + Beyond
             </p>
-            <p>
-              <strong>Real moments, real people, and a film you&apos;ll
-              rewatch on every anniversary.</strong> I keep things simple and
-              fun on the day, then get to work telling your story.
+            <h1 className="font-display mt-8 text-5xl leading-[1.05] sm:text-7xl">
+              Films that feel like the <em className="italic">day</em> did
+            </h1>
+            <p className="text-espresso-soft mt-8 max-w-lg text-base sm:text-lg">
+              I&rsquo;m Joey. I film weddings the way they actually happen: the
+              quiet moments before, the vows, the people who drove all night to
+              be there. You get to be present. I&rsquo;ll keep the memory.
             </p>
-            <p>Based in Utah. Happy to travel anywhere worth the trip.</p>
-          </div>
-        </div>
-      </section>
-
-      <section className="section films" id="films">
-        <div className="wrap">
-          <div className="films-head">
-            <div>
-              <span className="eyebrow">Recent films</span>
-              <h2 className="section-title">A few favorites</h2>
+            <div className="mt-10 flex flex-wrap items-center gap-6">
+              <ButtonLink href="/inquire" variant="gold">
+                Check my availability &rarr;
+              </ButtonLink>
+              <ArrowLink href="/#films">See Films</ArrowLink>
             </div>
-            <p>
-              Every couple and every place is different. Here&apos;s a taste of
-              the days I&apos;ve been lucky enough to film.
-            </p>
           </div>
-          <div className="film-grid">
-            {films.map((f) => (
-              <div className={`film-tile ${f.tile}`} key={f.title}>
+          <Reveal delay={120}>
+            <PlaceholderImage
+              label="Couple at golden hour, wide and cinematic"
+              ratio="4/5"
+              tone="champagne"
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Locations strip --------------------------------------------------- */}
+      <section className="border-line border-y px-6 py-12 sm:px-10">
+        <div className="mx-auto max-w-[1400px]">
+          <p className="label text-espresso-soft text-center">Filmed in</p>
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            {filmLocations.map((place) => (
+              <span
+                key={place}
+                className="font-display text-espresso/70 text-lg sm:text-xl"
+              >
+                {place}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* About ------------------------------------------------------------- */}
+      <section
+        id="about"
+        className="bg-ivory-deep px-6 py-28 sm:px-10 sm:py-40"
+      >
+        <div className="mx-auto grid max-w-[1400px] items-center gap-14 lg:grid-cols-2 lg:gap-24">
+          <Reveal>
+            <PlaceholderImage
+              label="Candid portrait of Joey with his camera"
+              ratio="4/5"
+              tone="ivory"
+            />
+          </Reveal>
+          <Reveal delay={120} className="lg:pr-10">
+            <SectionLabel>Meet Joey</SectionLabel>
+            <h2 className="font-display mt-8 text-4xl leading-tight sm:text-5xl">
+              The best moments are the ones nobody{" "}
+              <em className="italic">planned</em>
+            </h2>
+            <p className="text-espresso-soft mt-8 text-base leading-relaxed">
+              I&rsquo;ve spent years behind a camera learning how to disappear
+              into a room. That turns out to be the whole job at a wedding. The
+              film you want is not the one where everyone is looking at me.
+            </p>
+            <p className="text-espresso-soft mt-5 text-base leading-relaxed">
+              So I keep it light on the day, stay out of your photographer&rsquo;s
+              way, and pay attention. Then I go home and cut something you will
+              still want to watch on your tenth anniversary.
+            </p>
+            <div className="mt-10">
+              <ArrowLink href="/inquire">Say Hello</ArrowLink>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Films ------------------------------------------------------------- */}
+      <section id="films" className="px-6 py-28 sm:px-10 sm:py-40">
+        <div className="mx-auto max-w-[1400px]">
+          <Reveal className="flex flex-col items-center gap-6 text-center">
+            <SectionLabel align="center">Recent Films</SectionLabel>
+            <h2 className="font-display max-w-2xl text-4xl sm:text-5xl">
+              A few favorites
+            </h2>
+            <p className="text-espresso-soft max-w-xl text-base">
+              Every couple and every place is different. Here is a taste of the
+              days I have been lucky enough to film.
+            </p>
+          </Reveal>
+
+          <div className="mt-20 grid gap-x-10 gap-y-16 sm:grid-cols-2 lg:grid-cols-3">
+            {films.map((film, i) => (
+              <Reveal key={film.couple} delay={i * 90}>
                 <div>
-                  <span className="film-title">{f.title}</span>
-                  <span className="film-loc">{f.loc}</span>
+                  <PlaceholderImage
+                    label={film.photo}
+                    ratio="4/5"
+                    tone={film.tone}
+                    quiet
+                  />
+                  <h3 className="font-display mt-7 text-2xl">{film.couple}</h3>
+                  <p className="label text-espresso-soft mt-3">
+                    {film.location}
+                  </p>
                 </div>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section" id="packages">
-        <div className="wrap">
-          <span className="eyebrow">Packages</span>
-          <h2 className="section-title">What I offer</h2>
-          <div className="package-grid">
-            {packages.map((p) => (
-              <div className="package" key={p.name}>
-                <h3>{p.name}</h3>
-                <span className="package-sub">{p.sub}</span>
-                <ul>
-                  {p.items.map((item) => (
-                    <li key={item}>{item}</li>
-                  ))}
-                </ul>
-                <a className="package-cta" href="#inquire">
-                  Inquire for pricing →
-                </a>
-              </div>
+      {/* Packages ---------------------------------------------------------- */}
+      <section
+        id="packages"
+        className="bg-ivory-deep px-6 py-28 sm:px-10 sm:py-40"
+      >
+        <div className="mx-auto max-w-[1400px]">
+          <Reveal className="flex flex-col items-center gap-6 text-center">
+            <SectionLabel align="center">Packages</SectionLabel>
+            <h2 className="font-display max-w-2xl text-4xl sm:text-5xl">
+              What I offer
+            </h2>
+          </Reveal>
+
+          <div className="mt-20 grid gap-10 lg:grid-cols-3">
+            {packages.map((pkg, i) => (
+              <Reveal key={pkg.name} delay={i * 90}>
+                <div className="border-line flex h-full flex-col border bg-ivory px-9 py-12">
+                  <p className="label text-champagne">{pkg.label}</p>
+                  <h3 className="font-display mt-5 text-3xl">{pkg.name}</h3>
+                  <p className="text-espresso-soft mt-4 text-sm leading-relaxed">
+                    {pkg.summary}
+                  </p>
+                  <ul className="mt-9 flex-1 space-y-0">
+                    {pkg.items.map((item) => (
+                      <li
+                        key={item}
+                        className="border-line text-espresso-soft border-b py-3 text-sm last:border-b-0"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="mt-10">
+                    <ArrowLink href="/inquire">Inquire for pricing</ArrowLink>
+                  </div>
+                </div>
+              </Reveal>
             ))}
           </div>
         </div>
       </section>
 
-      <section className="section inquire" id="inquire">
-        <div className="wrap inquire-grid">
-          <div className="inquire-intro">
-            <span className="eyebrow">Inquire</span>
-            <h2 className="section-title">Let&apos;s make something worth keeping</h2>
-            <p>
-              Tell me a little about your day and I&apos;ll get back to you
-              within 48 hours with availability and pricing.
-            </p>
-            <p>
-              Prefer email? Reach me at{" "}
-              <a href="mailto:joeyballard40@gmail.com" style={{ textDecoration: "underline" }}>
-                joeyballard40@gmail.com
-              </a>
-            </p>
+      {/* How it works ------------------------------------------------------ */}
+      <section className="px-6 py-28 sm:px-10 sm:py-40">
+        <div className="mx-auto max-w-[1400px]">
+          <Reveal className="flex flex-col items-center gap-6 text-center">
+            <SectionLabel align="center">How it works</SectionLabel>
+            <h2 className="font-display max-w-2xl text-4xl sm:text-5xl">
+              Simple from here
+            </h2>
+          </Reveal>
+
+          <div className="mt-20 grid gap-14 sm:grid-cols-3 sm:gap-10">
+            {steps.map((step, i) => (
+              <Reveal key={step.number} delay={i * 90}>
+                <div>
+                  <p className="font-display text-champagne text-5xl italic">
+                    {step.number}
+                  </p>
+                  <h3 className="font-display mt-6 text-2xl">{step.title}</h3>
+                  <p className="text-espresso-soft mt-4 text-sm leading-relaxed">
+                    {step.body}
+                  </p>
+                </div>
+              </Reveal>
+            ))}
           </div>
-          <InquiryForm />
         </div>
       </section>
 
-      <footer className="footer">
-        <div className="wrap">
-          <span className="footer-mark">Joey Ballard Films</span>
-          <div className="footer-links">
-            <a
-              href="https://www.instagram.com/joey.ballard40/"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Instagram
-            </a>
-            <a
-              href="https://linktr.ee/joeyballard40"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              TikTok
-            </a>
-            <a
-              href="https://linktr.ee/joeyballard40"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              YouTube
-            </a>
-          </div>
-          <span className="footer-note">
-            Utah + anywhere worth traveling · joeyballard40@gmail.com
-          </span>
-        </div>
-      </footer>
-    </main>
+      <ClosingCta
+        headline="Let's make something worth keeping"
+        body="Tell me a little about your day. I reply to every inquiry within 48 hours with availability and pricing."
+        cta="Start an inquiry"
+      />
+    </>
   );
 }
