@@ -63,10 +63,10 @@ export default function Home() {
       <header className="hero" id="top">
         <div className="wrap">
           <p className="hero-tag">Wedding Films · Utah + Beyond</p>
-          <h1>Wedding films for people who love the outdoors</h1>
+          <h1>Wedding films that feel like the day did</h1>
           <p>
-            I capture the mountains, the golden hour, and the two of you in the
-            middle of it all. Films that feel like the day did.
+            Honest, cinematic films of the people you love and the promises
+            you make. You enjoy the day, I&apos;ll take care of the memories.
           </p>
           <a className="btn" href="#inquire">
             Check my availability
@@ -84,17 +84,16 @@ export default function Home() {
             <span className="eyebrow">About Joey</span>
             <h2 className="section-title">Creating memories, one film at a time</h2>
             <p>
-              I&apos;m Joey, a filmmaker based in Utah. I grew up with a camera
-              in one hand and a trail map in the other, and I&apos;ve spent
-              years filming the places and people I love most.
+              I&apos;m Joey, a filmmaker based in Utah. I&apos;ve spent years
+              behind a camera chasing real, unscripted moments, and weddings
+              are my favorite ones to film.
             </p>
             <p>
-              Weddings are the best of both. <strong>Real moments, wild
-              places, and a film you&apos;ll rewatch on every anniversary.</strong> I
-              keep things simple and fun on the day, then get to work telling
-              your story.
+              <strong>Real moments, real people, and a film you&apos;ll
+              rewatch on every anniversary.</strong> I keep things simple and
+              fun on the day, then get to work telling your story.
             </p>
-            <p>Based in Utah. Happy to travel anywhere worth the drive (or the flight).</p>
+            <p>Based in Utah. Happy to travel anywhere worth the trip.</p>
           </div>
         </div>
       </section>
